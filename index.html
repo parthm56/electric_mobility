@@ -1,0 +1,369 @@
+import React, { useState, useEffect, useRef } from 'react';
+import { Battery, Zap, Wind, Disc, Activity, MapPin, ChevronRight, Plus, Minus, Menu, X } from 'lucide-react';
+
+const SpectreBike = () => {
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [scrollProgress, setScrollProgress] = useState(0);
+
+  // Scroll listener for progress bar
+  useEffect(() => {
+    const handleScroll = () => {
+      const totalScroll = document.documentElement.scrollTop;
+      const windowHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      const scroll = `${totalScroll / windowHeight}`;
+      setScrollProgress(Number(scroll));
+    };
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  return (
+    <div className="min-h-screen bg-[#050505] text-gray-300 font-sans selection:bg-cyan-500 selection:text-black overflow-x-hidden">
+      {/* Global Progress Bar */}
+      <div className="fixed top-0 left-0 h-1 bg-cyan-500 z-50 transition-all duration-100" style={{ width: `${scrollProgress * 100}%` }} />
+
+      {/* Navigation */}
+      <nav className="fixed w-full z-40 bg-[#050505]/80 backdrop-blur-md border-b border-white/10">
+        <div className="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+          <div className="text-2xl font-bold tracking-tighter text-white flex items-center gap-2">
+            <div className="w-3 h-3 bg-cyan-500 animate-pulse"></div>
+            SPECTRE<span className="text-cyan-500">.X1</span>
+          </div>
+          
+          {/* Desktop Menu */}
+          <div className="hidden md:flex gap-8 font-mono text-sm tracking-widest">
+            <a href="#specs" className="hover:text-cyan-400 transition-colors">SPECS</a>
+            <a href="#range" className="hover:text-cyan-400 transition-colors">RANGE</a>
+            <a href="#tech" className="hover:text-cyan-400 transition-colors">SYSTEM</a>
+            <button className="border border-cyan-500 text-cyan-500 px-6 py-2 hover:bg-cyan-500 hover:text-black transition-all uppercase text-xs font-bold">
+              Pre-Order
+            </button>
+          </div>
+
+          {/* Mobile Toggle */}
+          <button onClick={() => setIsMenuOpen(!isMenuOpen)} className="md:hidden text-white">
+            {isMenuOpen ? <X /> : <Menu />}
+          </button>
+        </div>
+
+        {/* Mobile Menu */}
+        {isMenuOpen && (
+          <div className="md:hidden absolute top-20 left-0 w-full bg-zinc-900 border-b border-zinc-800 p-6 flex flex-col gap-4 font-mono">
+            <a href="#specs" className="block py-2" onClick={() => setIsMenuOpen(false)}>SPECS</a>
+            <a href="#range" className="block py-2" onClick={() => setIsMenuOpen(false)}>RANGE</a>
+            <a href="#tech" className="block py-2" onClick={() => setIsMenuOpen(false)}>SYSTEM</a>
+          </div>
+        )}
+      </nav>
+
+      {/* Hero Section */}
+      <header className="relative h-screen flex items-center justify-center overflow-hidden">
+        {/* Background with simulated motion blur/video feel */}
+        <div className="absolute inset-0 z-0">
+          <img 
+            src="https://images.unsplash.com/photo-1618194696456-5970a5e999c7?q=80&w=2670&auto=format&fit=crop" 
+            alt="City Night" 
+            className="w-full h-full object-cover opacity-40 blur-[2px]"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#050505] via-[#050505]/60 to-transparent"></div>
+          {/* Grid Overlay */}
+          <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.03)_1px,transparent_1px)] bg-[size:4rem_4rem]"></div>
+        </div>
+
+        <div className="relative z-10 container mx-auto px-6 pt-20">
+          <div className="max-w-4xl">
+            <div className="flex items-center gap-4 mb-6 font-mono text-cyan-400 text-sm tracking-[0.3em]">
+              <span>// SERIES_01</span>
+              <div className="h-[1px] w-12 bg-cyan-400"></div>
+              <span>URBAN_STEALTH</span>
+            </div>
+            <h1 className="text-6xl md:text-8xl font-bold text-white leading-none tracking-tighter mb-8">
+              SILENCE THE <br/>
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-500 to-blue-600">NOISE</span>
+            </h1>
+            <p className="max-w-lg text-lg text-gray-400 font-mono mb-10 leading-relaxed border-l-2 border-cyan-500 pl-6">
+              Engineered for the void. The Spectre X-1 combines military-grade materials with F1-inspired electric propulsion.
+            </p>
+            <div className="flex flex-col md:flex-row gap-4">
+              <button className="group bg-white text-black px-8 py-4 font-bold tracking-widest hover:bg-cyan-400 transition-colors flex items-center gap-2">
+                EXPLORE MODEL
+                <ChevronRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+              </button>
+              <button className="border border-white/20 text-white px-8 py-4 font-mono text-sm hover:border-cyan-500 hover:text-cyan-400 transition-colors">
+                WATCH FILM [01:45]
+              </button>
+            </div>
+          </div>
+        </div>
+
+        {/* Floating Stats */}
+        <div className="absolute bottom-10 right-0 md:right-10 flex gap-8 bg-black/50 backdrop-blur-sm p-6 border-t border-l border-white/10 font-mono text-xs md:text-sm">
+          <div>
+            <span className="block text-gray-500 mb-1">MAX SPEED</span>
+            <span className="text-2xl text-white">45<span className="text-cyan-500 text-sm">KM/H</span></span>
+          </div>
+          <div>
+            <span className="block text-gray-500 mb-1">TORQUE</span>
+            <span className="text-2xl text-white">80<span className="text-cyan-500 text-sm">NM</span></span>
+          </div>
+          <div>
+            <span className="block text-gray-500 mb-1">WEIGHT</span>
+            <span className="text-2xl text-white">14<span className="text-cyan-500 text-sm">KG</span></span>
+          </div>
+        </div>
+      </header>
+
+      {/* Interactive Range Calculator */}
+      <section id="range" className="py-24 relative border-t border-white/10">
+        <div className="container mx-auto px-6">
+          <div className="flex flex-col md:flex-row gap-16">
+            
+            {/* Left: Calculator Controls */}
+            <div className="w-full md:w-1/2">
+              <h2 className="text-3xl font-bold text-white mb-2">INTELLIGENT RANGE</h2>
+              <p className="text-gray-500 font-mono text-sm mb-12">ESTIMATION ALGORITHM V.2.4</p>
+              
+              <RangeCalculator />
+            </div>
+
+            {/* Right: Visual Context */}
+            <div className="w-full md:w-1/2 flex items-center justify-center relative">
+              <div className="absolute inset-0 bg-cyan-500/5 rounded-full blur-3xl"></div>
+              <div className="relative w-full aspect-square border border-white/10 rounded-full flex items-center justify-center p-12">
+                 {/* Decorative Concentric Circles */}
+                 <div className="absolute w-[80%] h-[80%] border border-dashed border-white/10 rounded-full animate-spin-slow"></div>
+                 <div className="absolute w-[60%] h-[60%] border border-white/5 rounded-full"></div>
+                 
+                 <div className="text-center z-10">
+                    <MapPin className="w-12 h-12 text-cyan-500 mx-auto mb-4" />
+                    <h3 className="text-white text-xl font-bold mb-2">CITY UNLOCKED</h3>
+                    <p className="text-xs font-mono text-gray-400 max-w-[200px] mx-auto">
+                      Based on mixed urban terrain with moderate elevation changes.
+                    </p>
+                 </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Exploded View / Tech Breakdown */}
+      <section id="tech" className="py-24 bg-zinc-900/30 border-y border-white/5">
+        <div className="container mx-auto px-6">
+          <div className="flex items-end justify-between mb-16">
+             <div>
+                <h2 className="text-3xl md:text-4xl font-bold text-white mb-2">SYSTEM ARCHITECTURE</h2>
+                <div className="h-1 w-20 bg-cyan-500"></div>
+             </div>
+             <div className="hidden md:block font-mono text-right text-xs text-gray-500">
+                <div>DIAGRAM: EXP_VIEW_09</div>
+                <div>STATUS: ONLINE</div>
+             </div>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            {/* Simulated Exploded Component Cards */}
+            <TechCard 
+              icon={<Battery className="w-6 h-6" />}
+              title="HYPER-CELL MATRIX"
+              code="BATT-48V"
+              desc="Removable magnesium-housed battery pack. 48V 15Ah setup integrated seamlessly into the down tube for perfect weight distribution."
+            />
+            <TechCard 
+              icon={<Zap className="w-6 h-6" />}
+              title="VECTOR DRIVE MOTOR"
+              code="MTR-500W"
+              desc="Brushless DC rear hub motor. Silent operation with regenerative braking capability. Instant torque delivery."
+            />
+            <TechCard 
+              icon={<Wind className="w-6 h-6" />}
+              title="AERO FRAME"
+              code="CF-MONO"
+              desc="Single-piece carbon fiber monocoque frame. Matte finish. Hydroformed aerospace grade aluminum subframe."
+            />
+          </div>
+
+          {/* Visual "Exploded" Representation */}
+          <div className="mt-16 relative w-full h-96 bg-black border border-white/10 rounded-lg overflow-hidden flex items-center justify-center group">
+            <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1559036342-89ce92787d56?q=80&w=2670&auto=format&fit=crop')] bg-cover bg-center opacity-20 grayscale transition-opacity duration-700 group-hover:opacity-40"></div>
+            
+            {/* Interactive Points */}
+            <div className="absolute w-full h-full max-w-3xl mx-auto relative">
+               {/* Line 1 */}
+               <div className="absolute top-1/3 left-1/4 flex flex-col items-center group/point cursor-pointer">
+                  <div className="w-3 h-3 bg-cyan-500 rounded-full animate-ping absolute"></div>
+                  <div className="w-3 h-3 bg-cyan-500 rounded-full relative z-10 border border-black"></div>
+                  <div className="h-16 w-[1px] bg-cyan-500/50 mt-3"></div>
+                  <span className="bg-black border border-cyan-500/50 px-2 py-1 text-[10px] font-mono text-cyan-400 mt-2 opacity-0 group-hover/point:opacity-100 transition-opacity">HANDLEBAR_HUD</span>
+               </div>
+
+               {/* Line 2 */}
+               <div className="absolute bottom-1/3 right-1/3 flex flex-col-reverse items-center group/point cursor-pointer">
+                  <div className="w-3 h-3 bg-cyan-500 rounded-full animate-ping delay-75 absolute"></div>
+                  <div className="w-3 h-3 bg-cyan-500 rounded-full relative z-10 border border-black"></div>
+                  <div className="h-16 w-[1px] bg-cyan-500/50 mb-3"></div>
+                  <span className="bg-black border border-cyan-500/50 px-2 py-1 text-[10px] font-mono text-cyan-400 mb-2 opacity-0 group-hover/point:opacity-100 transition-opacity">HUB_MOTOR</span>
+               </div>
+            </div>
+            
+            <div className="absolute bottom-6 left-6 font-mono text-xs text-gray-400">
+               HOVER TO SCAN COMPONENTS
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Technical Specs Table */}
+      <section id="specs" className="py-24 container mx-auto px-6">
+        <div className="max-w-4xl mx-auto">
+          <h2 className="text-3xl font-bold text-white mb-12 text-center">TECHNICAL SPECIFICATIONS</h2>
+          
+          <div className="border border-white/20">
+            <SpecRow label="Motor Power" value="500W (750W Peak)" />
+            <SpecRow label="Battery Capacity" value="672Wh (48V 14Ah)" />
+            <SpecRow label="Charging Time" value="3.5 Hours (Fast Charge)" />
+            <SpecRow label="Frame Material" value="6061-T6 Aluminum Alloy" />
+            <SpecRow label="Braking System" value="Hydraulic Disc (180mm)" />
+            <SpecRow label="Tire Size" value="27.5 x 2.4 Urban Slick" />
+            <SpecRow label="Display" value="Integrated Stem OLED" />
+            <SpecRow label="Connectivity" value="Bluetooth / GPS / App" />
+          </div>
+        </div>
+      </section>
+
+      {/* Footer / CTA */}
+      <footer className="bg-zinc-900 border-t border-zinc-800 pt-20 pb-10">
+        <div className="container mx-auto px-6 text-center">
+          <h2 className="text-4xl md:text-6xl font-bold text-white mb-8">OWN THE STREETS</h2>
+          <p className="text-gray-400 max-w-md mx-auto mb-10 font-mono">
+            Limited production run of 500 units per batch. Reserve your allocation today.
+          </p>
+          <button className="bg-cyan-500 text-black px-12 py-4 font-bold text-lg hover:bg-white transition-colors mb-20">
+            PRE-ORDER SPECTRE X-1
+          </button>
+
+          <div className="flex flex-col md:flex-row justify-between items-center text-xs font-mono text-gray-600 border-t border-zinc-800 pt-8">
+            <p>© 2024 SPECTRE DYNAMICS. TOKYO / BERLIN / SF.</p>
+            <div className="flex gap-6 mt-4 md:mt-0">
+              <a href="#" className="hover:text-white">PRIVACY</a>
+              <a href="#" className="hover:text-white">TERMS</a>
+              <a href="#" className="hover:text-white">WARRANTY</a>
+            </div>
+          </div>
+        </div>
+      </footer>
+    </div>
+  );
+};
+
+/* --- Sub Components --- */
+
+// Range Calculator Logic
+const RangeCalculator = () => {
+  const [speed, setSpeed] = useState(25); // km/h
+  const [weight, setWeight] = useState(75); // kg
+  const [range, setRange] = useState(100);
+
+  useEffect(() => {
+    // Simple algorithm: 
+    // Base range at 20km/h & 70kg is approx 110km
+    // Speed penalty is exponential
+    // Weight penalty is linear
+    
+    const baseRange = 120;
+    const speedPenalty = Math.pow((speed / 20), 1.4); 
+    const weightPenalty = (weight / 70) * 0.9;
+    
+    let calculated = baseRange / (speedPenalty * weightPenalty);
+    if(calculated > 130) calculated = 130; // Cap logic
+    
+    setRange(Math.round(calculated));
+  }, [speed, weight]);
+
+  return (
+    <div className="bg-zinc-900/50 p-8 border border-white/10 backdrop-blur-md">
+      {/* Output Display */}
+      <div className="flex justify-between items-end mb-10 border-b border-white/10 pb-6">
+        <div>
+          <span className="block text-gray-400 text-xs font-mono mb-1">ESTIMATED RANGE</span>
+          <div className="text-6xl font-bold text-white tabular-nums tracking-tighter">
+            {range}<span className="text-lg text-cyan-500 ml-2">KM</span>
+          </div>
+        </div>
+        <div className="text-right hidden sm:block">
+           <Activity className="w-6 h-6 text-cyan-500 mb-2 ml-auto" />
+           <div className="text-xs font-mono text-gray-500">LIVE CALCULATION</div>
+        </div>
+      </div>
+
+      {/* Controls */}
+      <div className="space-y-8">
+        <SliderControl 
+          label="RIDER SPEED" 
+          value={speed} 
+          min={15} 
+          max={45} 
+          unit="KM/H"
+          onChange={(e) => setSpeed(Number(e.target.value))} 
+        />
+        <SliderControl 
+          label="RIDER WEIGHT" 
+          value={weight} 
+          min={50} 
+          max={120} 
+          unit="KG"
+          onChange={(e) => setWeight(Number(e.target.value))} 
+        />
+      </div>
+    </div>
+  );
+};
+
+const SliderControl = ({ label, value, min, max, unit, onChange }) => (
+  <div>
+    <div className="flex justify-between font-mono text-xs mb-3">
+      <span className="text-gray-300 uppercase">{label}</span>
+      <span className="text-cyan-400">{value} {unit}</span>
+    </div>
+    <input 
+      type="range" 
+      min={min} 
+      max={max} 
+      value={value} 
+      onChange={onChange}
+      className="w-full h-1 bg-gray-700 rounded-lg appearance-none cursor-pointer accent-cyan-500 hover:accent-cyan-400"
+    />
+    <div className="flex justify-between text-[10px] text-gray-600 font-mono mt-2">
+      <span>{min}</span>
+      <span>{max}</span>
+    </div>
+  </div>
+);
+
+const TechCard = ({ icon, title, code, desc }) => (
+  <div className="bg-black border border-white/10 p-6 hover:border-cyan-500/50 transition-colors group">
+    <div className="flex justify-between items-start mb-4">
+      <div className="p-3 bg-zinc-900 text-cyan-500 group-hover:bg-cyan-500 group-hover:text-black transition-colors">
+        {icon}
+      </div>
+      <span className="font-mono text-xs text-gray-600">{code}</span>
+    </div>
+    <h3 className="text-xl font-bold text-white mb-3">{title}</h3>
+    <p className="text-sm text-gray-400 leading-relaxed font-mono">
+      {desc}
+    </p>
+  </div>
+);
+
+const SpecRow = ({ label, value }) => (
+  <div className="flex flex-col md:flex-row border-b border-white/10 last:border-0">
+    <div className="w-full md:w-1/3 py-4 px-6 bg-zinc-900/30 text-gray-400 font-mono text-sm uppercase tracking-wider flex items-center">
+      {label}
+    </div>
+    <div className="w-full md:w-2/3 py-4 px-6 text-white font-bold font-mono flex items-center">
+      {value}
+    </div>
+  </div>
+);
+
+export default SpectreBike;
